@@ -1,0 +1,6 @@
+import {Link} from 'react-router-dom'; import {Compass,Heart} from 'lucide-react'; import {useAuth} from '../../context/AuthContext.jsx'; import './Footer.css';
+function Footer(){
+  const {isAdmin}=useAuth();
+  return <footer className="site-footer"><div className="container footer-main"><div><Link to="/" className="brand"><span className="brand-mark"><Compass/></span><span>travel<span className="brand-accent">buddy</span><small>FIND YOUR PEOPLE. FIND YOUR JOURNEY.</small></span></Link><p>Discover places. Meet people. Make memories.</p></div><div className="footer-links"><div><b>Explore</b><Link to="/explore">Find trips</Link><Link to="/create-trip">Create a trip</Link><Link to="/how-it-works">How it works</Link></div><div><b>Your account</b><Link to="/dashboard">Dashboard</Link><Link to="/profile">Profile</Link><Link to="/saved-trips">Saved trips</Link></div><div><b>Community</b><Link to="/safety">Safety centre</Link><Link to="/about">About us</Link>{isAdmin&&<Link to="/admin">Admin</Link>}</div></div></div><div className="container footer-bottom"><span>© 2026 Travel Buddy Finder.</span><span>Made for journeys worth sharing <Heart size={13}/></span></div></footer>;
+}
+export default Footer;
